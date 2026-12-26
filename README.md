@@ -89,11 +89,10 @@ ZBuffer, ReceptorZBuffer, ArrowCull are 3D stuff, Flixel is a 2D engine, it does
 ```lua
 local arrow_size = 112
 moddata = {
-	curve = {
+	circreg = {
 		magnitude = 0,
-		offset = 0,
-		period = 0
-	} -- example : bouncez
+		period = 1
+	}
 }
 function GetXPos(col, yoff, xoff)
 	return getPos(col, yoff, xoff).x
@@ -113,11 +112,17 @@ end
 function GetScaleZ(col, yoff)
 	return getScale(col, yoff).z - 1
 end
+
+--- math
+function circleRegion(x)
+	return x*(x-1)*(x-2)*(x-3)/24+x*(x-1)/2+1
+end
+---
 function getPos(col, yoff, xoff)
 	local pos = {x = 0, y = 0, z = 0}
-  if moddata.curve.magnitude ~= 0 then
-    pos.x = pos.x + math.abs(math.sin(((yoff + moddata.curve.offset) / (90 + (moddata.curve.period * 90))))) * moddata.curve.magnitude * 0.5 * arrow_size
-  end
+  	if moddata.circreg.magnitude ~= 0 then
+		pos.x = pos.x + sin((circleRegion(yoff / screenHeight) - 1) * moddata.circreg.period * 2 * math.pi) * arrow_size * 2
+  	end
 	return pos
 end
 function getScale(col, yoff)
@@ -133,8 +138,9 @@ function initDefines()
 				rs = ''
 			end
 			definemod{name..rs,function(a)
-				moddata[name][subname] = a
+				moddata[name][subname] = a / 100
 			end}
+			setdefault{value, name..rs}
 		end
 	end
 end

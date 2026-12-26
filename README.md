@@ -121,7 +121,7 @@ end
 function getPos(col, yoff, xoff)
 	local pos = {x = 0, y = 0, z = 0}
   	if moddata.circreg.magnitude ~= 0 then
-		pos.x = pos.x + sin((circleRegion(yoff / screenHeight) - 1) * moddata.circreg.period * 2 * math.pi) * arrow_size * 2
+		pos.x = pos.x + math.sin((circleRegion(yoff / screenHeight) - 1) * moddata.circreg.period * 2 * math.pi) * arrow_size * 2
   	end
 	return pos
 end
